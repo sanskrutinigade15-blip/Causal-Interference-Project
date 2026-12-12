@@ -4,9 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
-_matches = sorted(DATA_DIR.glob("causal_impact_data*"))
-DATA_PATH = _matches[0] if _matches else DATA_DIR / "causal_impact_data.xlsx"
+DATA_PATH = Path(__file__).resolve().parent / "data" / "causal_impact_data.csv"
 
 RENAME = {
     "Property ID": "Property ID",
@@ -23,15 +21,15 @@ RENAME = {
 
 def load_data():
     if not DATA_PATH.exists():
-        raise FileNotFoundError(
-            f"Dataset not found at {DATA_PATH}"
-        )
+        raise FileNotFoundError(f"Dataset not found at {DATA_PATH}")
 
-    if DATA_PATH.suffix.lower() == ".xlsx":
+    if DATA_PATH.suffix.lower() in (".xlsx", ".xls"):
         df = pd.read_excel(DATA_PATH)
     else:
-        from data import load_data
-
+        try:
+            df = pd.read_csv(DATA_PATH)
+        except UnicodeDecodeError:
+            df = pd.read_csv(DATA_PATH, encoding="latin-1")
 data = load_data()
 
     df.columns = [
