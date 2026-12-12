@@ -30,15 +30,9 @@ def load_data():
             df = pd.read_csv(DATA_PATH)
         except UnicodeDecodeError:
             df = pd.read_csv(DATA_PATH, encoding="latin-1")
-data = load_data()
-
-    df.columns = [
-    
-    str(c).replace("\ufeff", "").replace("ï»¿", "").strip()
-        for c in df.columns
-    ]
 
     df = df.rename(columns=RENAME)
+    return df
 
     df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
     df["Price"] = pd.to_numeric(df["Price"], errors="coerce")
