@@ -9,6 +9,9 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import matplotlib
+import sys
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from data import load_data as load_project_data
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -83,7 +86,13 @@ def run_causal_impact(y, X, split):
 st.subheader("📁 Upload and Preview Data")
 
 uploaded_file = st.file_uploader("Upload your CSV file", type=["csv"])
-df, msg = load_data(uploaded_file)
+if uploaded_file is not None:
+    df = pd.read_csv(uploaded_file)
+    msg = f"Loaded uploaded file: {uploaded_file.name}"
+else:
+    df = load_project_data()
+    msg = "Loaded project dataset"
+df.columns = df.columns.str.strip()
 st.caption(msg)
 
 with st.expander("👀 Preview data"):
