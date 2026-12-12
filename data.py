@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_PATH = Path(__file__).resolve().parent / "data" / "causal_impact_data.csv"
+DATA_PATH = Path(__file__).resolve().parent / "data" / "causal_impact_data.xlsx"
 
 RENAME = {
     "Property ID": "Property ID",
