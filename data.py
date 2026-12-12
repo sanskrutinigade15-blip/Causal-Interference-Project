@@ -4,7 +4,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_PATH = Path(__file__).resolve().parent / "data" / "causal_impact_data.csv"
+DATA_DIR = Path(__file__).resolve().parent / "data"
+_matches = sorted(DATA_DIR.glob("causal_impact_data*"))
+DATA_PATH = _matches[0] if _matches else DATA_DIR / "causal_impact_data.xlsx"
 
 RENAME = {
     "Property ID": "Property ID",
@@ -28,7 +30,9 @@ def load_data():
     if DATA_PATH.suffix.lower() == ".xlsx":
         df = pd.read_excel(DATA_PATH)
     else:
-        df = pd.read_csv(DATA_PATH)
+        from data import load_data
+
+data = load_data()
 
     df.columns = [
         str(c).replace("\ufeff", "").replace("ï»¿", "").strip()
