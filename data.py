@@ -33,7 +33,8 @@ def load_data():
 data = load_data()
 
     df.columns = [
-        str(c).replace("\ufeff", "").replace("ï»¿", "").strip()
+    
+    str(c).replace("\ufeff", "").replace("ï»¿", "").strip()
         for c in df.columns
     ]
 
