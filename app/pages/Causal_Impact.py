@@ -239,7 +239,7 @@ baseline_demand = st.slider(
     value=0.5,
     step=0.1
 )
-
+st.write(df.columns.tolist())
 # Prepare pricing data
 price_data = pd.to_numeric(
     df["Price_Cr"], errors="coerce"
