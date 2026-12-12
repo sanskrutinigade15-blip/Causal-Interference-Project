@@ -242,7 +242,7 @@ baseline_demand = st.slider(
 
 # Prepare pricing data
 price_data = pd.to_numeric(
-    df["Price (INR)"], errors="coerce"
+    df["Price_Cr"], errors="coerce"
 ).dropna()
 
 # Calculate baseline and counterfactual values
