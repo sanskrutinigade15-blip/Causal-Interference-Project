@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+matplotlib
+plotly
+openpyxl
+scikit-learn
+doubleml
+seaborn
+pysyncon
+dowhy
+networkx
