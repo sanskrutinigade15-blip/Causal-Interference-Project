@@ -4,6 +4,7 @@ File: synthetic_pune_analysis.py
 Data: causal_impact_data.csv
 """
 
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -12,6 +13,9 @@ import matplotlib
 import sys
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from data import load_data as load_project_data
+
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
