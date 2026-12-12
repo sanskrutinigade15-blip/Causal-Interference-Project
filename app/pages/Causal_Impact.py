@@ -14,12 +14,13 @@ import pandas as pd
 import streamlit as st
 import matplotlib
 import sys
-sys.path.append(str(Path(__file__).resolve().parent.parent))
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.append(str(ROOT))
+sys.path.append(str(ROOT / "app"))
+
 from data import load_data as load_project_data
-
-import sys, os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
