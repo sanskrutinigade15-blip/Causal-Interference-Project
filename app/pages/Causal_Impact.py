@@ -328,7 +328,6 @@ revenue_chart.add_trace(
         x=df.index,
         y=price_data * demand_factor * baseline_demand,
         mode="lines",
-       y=price_data.index,
     )
 )
 
