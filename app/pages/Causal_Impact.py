@@ -256,7 +256,6 @@ baseline_demand = st.slider(
     value=0.5,
     step=0.1
 )
-st.write(df.columns.tolist())
 # Prepare pricing data
 if "Price_Cr" not in df.columns:
     df["Price_Cr"] = pd.to_numeric(df["Price (INR)"], errors="coerce") / 1e7
