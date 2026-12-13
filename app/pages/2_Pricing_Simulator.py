@@ -6,8 +6,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
 from pathlib import Path
-BASE_DIR = Path(__file__).resolve().parent
-DATA_PATH = BASE_DIR.parent / "data" / "causal_impact_data.csv"
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+DATA_PATH = BASE_DIR / "data" / "causal_impact_data.xlsx"
 
 # ==========================================================
 # 1. PAGE CONFIGURATION
@@ -205,7 +205,7 @@ hr {
 
 @st.cache_data
 def load_data():
-    data = pd.read_csv(DATA_PATH)
+    data = pd.read_excel(DATA_PATH)
 
     # Standardize dataset column names
     data = data.rename(columns={
@@ -254,7 +254,7 @@ def load_data():
     ].copy()
 
     return data
-    df = load_data()
+df = load_data()
 
 # ==========================================================
 # 4. HELPER FUNCTIONS
