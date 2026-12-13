@@ -257,8 +257,10 @@ baseline_demand = st.slider(
     step=0.1
 )
 # Prepare pricing data
+# Prepare pricing data (always from the full project dataset)
+pricing_df = load_project_data()
 price_data = pd.to_numeric(
-    df["Price"], errors="coerce"
+    pricing_df["Price"], errors="coerce"
 ).dropna()
 
 # Calculate baseline and counterfactual values
@@ -340,7 +342,7 @@ revenue_chart.add_trace(
 
 revenue_chart.add_trace(
     go.Scatter(
-        x=df.index,
+        x=price_data.index,
         y=price_data * demand_factor * baseline_demand,
         mode="lines",
     )
