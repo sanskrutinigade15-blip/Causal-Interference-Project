@@ -32,7 +32,6 @@ def load_data():
             df = pd.read_csv(DATA_PATH, encoding="latin-1")
 
     df = df.rename(columns=RENAME)
-    return df
 
     df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
     df["Price"] = pd.to_numeric(df["Price"], errors="coerce")
